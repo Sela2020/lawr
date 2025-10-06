@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bed & Bath Haven | Luxury Home Textiles in Ghana</title>
+    <meta name="description" content="Discover premium luxury home textiles at Bed & Bath Haven. Shop bedsheets, pillowcases, diffusers, towels & duvet sets. Best prices in Ghana. Free delivery available.">
+    <meta name="keywords" content="luxury home textiles Ghana, buy bedsheets online, best towels in Ghana, Egyptian cotton Ghana, bamboo sheets Ghana">
+    <meta name="author" content="Bed & Bath Haven">
+    <link href="https://static.vecteezy.com/system/resources/previews/016/664/873/non_2x/perfume-logo-illustration-symbol-design-vector.jpg" rel="icon" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-section {
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #D4AF37;
+            color: black;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .size-filter.bg-gold-500 {
+            background-color: #D4AF37 !important;
+            color: black !important;
+        }
+
+        .filter-content:not(.hidden) {
+            display: block;
+        }
+
+        .filter-content.hidden {
+            display: none;
+        }
+
+        #cart-count {
+            transition: all 0.2s ease;
+        }
+
+        #cart-count.bounce {
+            transform: scale(1.2);
+        }
+
+        /* New styles for product details */
+        .product-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .product-details.show {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in;
+        }
+        
+        .show-more-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .show-more-btn .fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+        
+        .show-more-btn.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        
+        /* Loading animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Cart bounce animation */
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .bounce {
+            animation: bounce 0.5s;
+        }
+        
+        /* Product hover effect */
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        /* Floating action button for mobile */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #D4AF37;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 40;
+            transition: all 0.3s ease;
+        }
+        
+        .fab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+        
+        /* Form validation */
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .input-error {
+            border-color: #ef4444 !important;
+        }
+
+        #cart-count{
+            color: rgb(140, 255, 184);
+            background-color: rgb(49, 42, 255);
+
+        }
+
+        #empty-cart-message {
+    transition: all 0.3s ease;
+}
+
+#empty-cart-message i {
+    color: #D4AF37;
+    margin-bottom: 1rem;
+}
+
+#empty-cart-message p {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+    /* Stack filters above products on mobile */
+    .flex.flex-col.md\:flex-row.gap-8 {
+        flex-direction: column;
+    }
+    
+    /* Make filters full width on mobile */
+    .w-full.md\:w-1\/4 {
+        width: 100%;
+    }
+    
+    /* Make products full width on mobile */
+    .w-full.md\:w-3\/4 {
+        width: 100%;
+    }
+    
+    /* 2-column product grid on mobile */
+    .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3.gap-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    
+    /* Adjust product card sizing for mobile */
+    .product-card {
+        min-width: 0; /* Fix flexbox issues */
+    }
+    
+    /* Make product images smaller on mobile */
+    .product-image {
+        height: 180px;
+    }
+    
+    /* Adjust filter section for mobile */
+    .bg-white.p-6.rounded-lg.shadow-sm.sticky.top-24 {
+        position: static;
+        margin-bottom: 1rem;
+    }
+    
+    /* Mobile filter toggle improvements */
+    .filter-toggle {
+        padding: 12px 0;
+    }
+    
+    /* Adjust product details for mobile */
+    .product-details {
+        font-size: 0.875rem;
+    }
+}
+
+/* For very small screens (like iPhone) */
+@media (max-width: 380px) {
+    /* Make product images even smaller */
+    .product-image {
+        height: 150px;
+    }
+    
+    /* Adjust font sizes */
+    .product-card h3 {
+        font-size: 0.675rem;
+    }
+    
+    .product-card p.text-gray-600, .product-card .text-gray-500 {
+        font-size: 0.575rem;
+    }
+
+    
+    /* Price font size */
+    .font-bold.text-gold-600 {
+        font-size: 0.675rem;
+    }
+
+    .product-details p, .product-details .font-medium{
+        font-size: 0.55rem;
+    }
+
+    .product-details .font-medium{
+        color: rgb(32, 32, 32);
+    }
+}
+
+/* Add this to your existing styles */
+/* Make sure buttons are tappable on mobile */
+button, .add-to-cart {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Improve form input sizes on mobile */
+input, select, textarea {
+    font-size: 16px; /* Prevents iOS zooming */
+}
+
+/* Adjust cart sidebar for mobile */
+@media (max-width: 768px) {
+    #cart-sidebar {
+        width: 100%;
+    }
+}
+
+/* Make sure text is readable on small screens */
+body {
+    -webkit-text-size-adjust: 100%;
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-black text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <a href="#" class="text-2xl font-bold font-serif tracking-wider">
+                        <span class="text-gold-500">Bed & Bath</span> HAVEN
+                    </a>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="hover:text-gold-400 transition">Home</a>
+                    <a href="#shop" class="hover:text-gold-400 transition">Shop</a>
+                    <a href="#collections" class="hover:text-gold-400 transition">Collections</a>
+                    <a href="#about" class="hover:text-gold-400 transition">About</a>
+                    <a href="#contact" class="hover:text-gold-400 transition">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="cart-button" class="relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gold-500 text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="hidden md:block">
+                        <i class="fas fa-user text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (off-canvas) -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-black text-white z-50 p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-8">
+            <a href="#" class="text-2xl font-bold font-serif tracking-wider">
+                <span class="text-gold-500">Bed & Bath</span> HAVEN
+            </a>
+            <button id="close-mobile-menu" class="text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="flex flex-col space-y-6">
+            <a href="#" class="block py-2 hover:text-gold-400 transition">Home</a>
+            <a href="#shop" class="block py-2 hover:text-gold-400 transition">Shop</a>
+            <a href="#collections" class="block py-2 hover:text-gold-400 transition">Collections</a>
+            <a href="#about" class="block py-2 hover:text-gold-400 transition">About</a>
+            <a href="#contact" class="block py-2 hover:text-gold-400 transition">Contact</a>
+            <a href="#" class="block py-2 hover:text-gold-400 transition">Account</a>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-gray-800">
+            <h3 class="font-bold mb-4">Connect With Us</h3>
+        </div>
+    </div>
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Floating Action Button (Mobile) -->
+    <div class="fab md:hidden" id="mobile-cart-button">
+        <i class="fas fa-shopping-cart text-xl"></i>
+        <span id="mobile-cart-count" class="absolute -top-1 -right-1 bg-black text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toast-message">Item added to cart</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero text-white py-20 md:py-32 flex items-center">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6 animate-fade-in">Transform Your Home Sanctuary</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto animate-fade-in delay-100">Premium home textiles crafted for comfort, style, and relaxation</p>
+            <a href="#shop" class="bg-gold-500 hover:bg-gold-600 text-black font-bold py-3 px-8 rounded-full transition duration-300 inline-block animate-fade-in delay-200">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="collections" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12">Our Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="category-card relative overflow-hidden rounded-lg group">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Bedding Collection" class="product-image w-full h-64 md:h-80 object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-white mb-2">Bedding</h3>
+                            <a href="#shop" class="text-white border border-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">Shop Bedding</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card relative overflow-hidden rounded-lg group">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1556909114-4d0d853e5e25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Bath Collection" class="product-image w-full h-64 md:h-80 object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-white mb-2">Bath</h3>
+                            <a href="#shop" class="text-white border border-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">Shop Bath</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card relative overflow-hidden rounded-lg group">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="Home Fragrance Collection" class="product-image w-full h-64 md:h-80 object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-white mb-2">Home Fragrance</h3>
+                            <a href="#shop" class="text-white border border-white px-6 py-2 rounded-full hover:bg-white hover:text-black transition">Shop Diffusers</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-4">Our Luxury Collection</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Discover our exquisite range of home textiles that bring comfort and elegance to your living spaces</p>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Filters -->
+                <div class="w-full md:w-1/4">
+                    <div class="bg-white p-6 rounded-lg shadow-sm sticky top-24">
+                        <h3 class="font-bold text-lg mb-4">Filters</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3 flex justify-between items-center cursor-pointer filter-toggle">
+                                <span>Categories</span>
+                                <i class="fas fa-chevron-down text-xs transform transition-transform duration-200"></i>
+                            </h4>
+                            <div class="filter-content space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter form-checkbox text-gold-500" value="bedding" checked>
+                                    <span class="ml-2">Bedding</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter form-checkbox text-gold-500" value="bath" checked>
+                                    <span class="ml-2">Bath</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-filter form-checkbox text-gold-500" value="fragrance" checked>
+                                    <span class="ml-2">Home Fragrance</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Price Range</h4>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm">₵<span id="min-price">20</span></span>
+                                <span class="text-sm">₵<span id="max-price">500</span></span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <input type="range" min="20" max="500" value="20" id="price-min" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                <input type="range" min="20" max="500" value="500" id="price-max" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                            <div class="text-center mt-2">
+                                <span class="text-sm">Selected: ₵<span id="price-min-display">20</span> - ₵<span id="price-max-display">500</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Size</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button class="size-filter bg-gray-100 hover:bg-gold-500 hover:text-white py-1 px-2 rounded text-sm transition" data-size="single">Single</button>
+                                <button class="size-filter bg-gray-100 hover:bg-gold-500 hover:text-white py-1 px-2 rounded text-sm transition" data-size="double">Double</button>
+                                <button class="size-filter bg-gray-100 hover:bg-gold-500 hover:text-white py-1 px-2 rounded text-sm transition" data-size="king">King</button>
+                                <button class="size-filter bg-gray-100 hover:bg-gold-500 hover:text-white py-1 px-2 rounded text-sm transition" data-size="queen">Queen</button>
+                                <button class="size-filter bg-gray-100 hover:bg-gold-500 hover:text-white py-1 px-2 rounded text-sm transition" data-size="standard">Standard</button>
+                                <button class="size-filter bg-gray-100 hover:bg-gold-500 hover:text-white py-1 px-2 rounded text-sm transition" data-size="bath">Bath</button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Material</h4>
+                            <select class="brand-filter w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                                <option value="all">All Materials</option>
+                                <option>Egyptian Cotton</option>
+                                <option>Bamboo</option>
+                                <option>Linen</option>
+                                <option>Microfiber</option>
+                                <option>Cotton Blend</option>
+                                <option>Silk</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Color</h4>
+                            <select class="scent-filter w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                                <option value="all">All Colors</option>
+                                <option>White</option>
+                                <option>Beige</option>
+                                <option>Gray</option>
+                                <option>Blue</option>
+                                <option>Green</option>
+                                <option>Patterned</option>
+                            </select>
+                        </div>
+                        
+                        <button id="reset-filters" class="w-full bg-gray-200 text-black py-2 rounded hover:bg-gray-300 transition mb-3">Reset Filters</button>
+                        <button id="apply-filters" class="w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition">Apply Filters</button>
+                    </div>
+                </div>
+                <!-- Add this above the products section -->
+<div class="md:hidden mb-4">
+    <button id="mobile-filter-toggle" class="w-full bg-black text-white py-2 px-4 rounded flex justify-between items-center">
+        <span>Filters</span>
+        <i class="fas fa-filter"></i>
+    </button>
+</div>
+                
+                <!-- Products -->
+                <div class="w-full md:w-3/4">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <span class="text-gray-600">Showing 1-12 of 48 products</span>
+                        </div>
+                        <div>
+                            <select id="sort-products" class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                                <option value="featured">Sort by: Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="newest">Newest Arrivals</option>
+                                <option value="best-selling">Best Selling</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Product 1 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300">
+                            <div class="relative">
+                                <div class="product-image-container">
+                                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Egyptian Cotton Bedsheet Set" class="product-image w-full h-64 object-cover">
+                                </div>
+                                <div class="sale-badge">SALE</div>
+                                <div class="absolute top-0 left-0 bg-black text-white text-xs px-2 py-1">NEW</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold">Egyptian Cotton Bedsheet Set</h3>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-xs ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">1000 Thread Count, Queen Size</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-gold-600">₵120.00</span>
+                                        <span class="text-sm text-gray-400 line-through ml-2">₵150.00</span>
+                                        <div class="text-xs text-gray-500 mt-1">Queen Size</div>
+                                    </div>
+                                    <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" data-id="1" data-name="Egyptian Cotton Bedsheet Set" data-price="120" data-image="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Product Details Section -->
+                                <div class="mt-4">
+                                    <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                                        <span>Show Details</span>
+                                        <i class="fas fa-chevron-down text-xs ml-2"></i>
+                                    </button>
+                                    
+                                    <div class="product-details text-sm text-gray-600 mt-2">
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div>
+                                                <span class="font-medium">Product Type:</span>
+                                                <p>Bedsheet Set</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Size:</span>
+                                                <p>Queen</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Material:</span>
+                                                <p>100% Egyptian Cotton</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Thread Count:</span>
+                                                <p>1000</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="font-medium">Care Instructions:</span>
+                                            <p>Machine wash cold, tumble dry low</p>
+                                        </div>
+                                        <p class="mt-2">Experience ultimate luxury with our premium Egyptian cotton bedsheet set. Breathable, soft, and perfect for all seasons.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 2 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300">
+                            <div class="relative">
+                                <div class="product-image-container">
+                                    <img src="https://images.unsplash.com/photo-1556909114-4d0d853e5e25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Bamboo Pillowcase Set" class="product-image w-full h-64 object-cover">
+                                </div>
+                                <div class="absolute top-0 left-0 bg-black text-white text-xs px-2 py-1">BESTSELLER</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold">Bamboo Pillowcase Set</h3>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-xs ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Hypoallergenic, Standard Size</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-gold-600">₵95.00</span>
+                                        <div class="text-xs text-gray-500 mt-1">Standard (2 pcs)</div>
+                                    </div>
+                                    <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" data-id="2" data-name="Bamboo Pillowcase Set" data-price="95" data-image="https://images.unsplash.com/photo-1556909114-4d0d853e5e25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Product Details Section -->
+                                <div class="mt-4">
+                                    <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                                        <span>Show Details</span>
+                                        <i class="fas fa-chevron-down text-xs ml-2"></i>
+                                    </button>
+                                    
+                                    <div class="product-details text-sm text-gray-600 mt-2">
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div>
+                                                <span class="font-medium">Product Type:</span>
+                                                <p>Pillowcase Set</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Size:</span>
+                                                <p>Standard (20x26 inches)</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Material:</span>
+                                                <p>100% Bamboo Viscose</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Features:</span>
+                                                <p>Hypoallergenic, Moisture-wicking</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="font-medium">Care Instructions:</span>
+                                            <p>Machine wash gentle, line dry</p>
+                                        </div>
+                                        <p class="mt-2">Our bamboo pillowcases are naturally hypoallergenic and temperature regulating for a comfortable night's sleep.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 3 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300">
+                            <div class="relative">
+                                <div class="product-image-container">
+                                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="Reed Diffuser Set" class="product-image w-full h-64 object-cover">
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold">Lavender Reed Diffuser</h3>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-xs ml-1">4.7</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Calming Scent, 200ml</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-gold-600">₵220.00</span>
+                                        <div class="text-xs text-gray-500 mt-1">200ml</div>
+                                    </div>
+                                    <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" data-id="3" data-name="Lavender Reed Diffuser" data-price="220" data-image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Product Details Section -->
+                                <div class="mt-4">
+                                    <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                                        <span>Show Details</span>
+                                        <i class="fas fa-chevron-down text-xs ml-2"></i>
+                                    </button>
+                                    
+                                    <div class="product-details text-sm text-gray-600 mt-2">
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div>
+                                                <span class="font-medium">Product Type:</span>
+                                                <p>Reed Diffuser</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Size:</span>
+                                                <p>200ml</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Scent:</span>
+                                                <p>Lavender</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Duration:</span>
+                                                <p>Up to 3 months</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="font-medium">Features:</span>
+                                            <p>Flame-free, Continuous fragrance</p>
+                                        </div>
+                                        <p class="mt-2">Create a calming atmosphere with our lavender reed diffuser. Perfect for bedrooms and living spaces.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 4 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300">
+                            <div class="relative">
+                                <div class="product-image-container">
+                                    <img src="https://images.unsplash.com/photo-1588852483082-80b8e27e3a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Turkish Cotton Towel Set" class="product-image w-full h-64 object-cover">
+                                </div>
+                                <div class="sale-badge">-20%</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold">Turkish Cotton Towel Set</h3>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-xs ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Highly Absorbent, Bath & Hand Towels</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-gold-600">₵88.00</span>
+                                        <span class="text-sm text-gray-400 line-through ml-2">₵110.00</span>
+                                        <div class="text-xs text-gray-500 mt-1">6-Piece Set</div>
+                                    </div>
+                                    <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" data-id="4" data-name="Turkish Cotton Towel Set" data-price="88" data-image="https://images.unsplash.com/photo-1588852483082-80b8e27e3a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Product Details Section -->
+                                <div class="mt-4">
+                                    <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                                        <span>Show Details</span>
+                                        <i class="fas fa-chevron-down text-xs ml-2"></i>
+                                    </button>
+                                    
+                                    <div class="product-details text-sm text-gray-600 mt-2">
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div>
+                                                <span class="font-medium">Product Type:</span>
+                                                <p>Towel Set</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Set Includes:</span>
+                                                <p>2 Bath, 2 Hand, 2 Face Towels</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Material:</span>
+                                                <p>100% Turkish Cotton</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Weight:</span>
+                                                <p>600 GSM</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="font-medium">Care Instructions:</span>
+                                            <p>Machine wash warm, tumble dry</p>
+                                        </div>
+                                        <p class="mt-2">Luxuriously soft and highly absorbent Turkish cotton towels that get softer with every wash.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 5 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300">
+                            <div class="relative">
+                                <div class="product-image-container">
+                                    <img src="https://images.unsplash.com/photo-1616627561834-f6cdd93eae3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Down Alternative Duvet Set" class="product-image w-full h-64 object-cover">
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold">Down Alternative Duvet Set</h3>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-xs ml-1">4.6</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Hypoallergenic, All-Season</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-gold-600">₵105.00</span>
+                                        <div class="text-xs text-gray-500 mt-1">King Size</div>
+                                    </div>
+                                    <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" data-id="5" data-name="Down Alternative Duvet Set" data-price="105" data-image="https://images.unsplash.com/photo-1616627561834-f6cdd93eae3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Product Details Section -->
+                                <div class="mt-4">
+                                    <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                                        <span>Show Details</span>
+                                        <i class="fas fa-chevron-down text-xs ml-2"></i>
+                                    </button>
+                                    
+                                    <div class="product-details text-sm text-gray-600 mt-2">
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div>
+                                                <span class="font-medium">Product Type:</span>
+                                                <p>Duvet Set</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Size:</span>
+                                                <p>King</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Fill Material:</span>
+                                                <p>Hypoallergenic Microfiber</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Weight:</span>
+                                                <p>All-Season</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="font-medium">Care Instructions:</span>
+                                            <p>Machine washable, tumble dry low</p>
+                                        </div>
+                                        <p class="mt-2">Experience cloud-like comfort with our down alternative duvet. Perfect for allergy sufferers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 6 -->
+                        <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300">
+                            <div class="relative">
+                                <div class="product-image-container">
+                                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Linen Duvet Cover Set" class="product-image w-full h-64 object-cover">
+                                </div>
+                                <div class="absolute top-0 left-0 bg-black text-white text-xs px-2 py-1">LIMITED</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold">Linen Duvet Cover Set</h3>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-xs ml-1">4.5</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Breathable, Natural Texture</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-gold-600">₵75.00</span>
+                                        <div class="text-xs text-gray-500 mt-1">Double Size</div>
+                                    </div>
+                                    <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" data-id="6" data-name="Linen Duvet Cover Set" data-price="75" data-image="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Product Details Section -->
+                                <div class="mt-4">
+                                    <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                                        <span>Show Details</span>
+                                        <i class="fas fa-chevron-down text-xs ml-2"></i>
+                                    </button>
+                                    
+                                    <div class="product-details text-sm text-gray-600 mt-2">
+                                        <div class="grid grid-cols-1 gap-3">
+                                            <div>
+                                                <span class="font-medium">Product Type:</span>
+                                                <p>Duvet Cover Set</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Size:</span>
+                                                <p>Double</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Material:</span>
+                                                <p>100% Linen</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Features:</span>
+                                                <p>Breathable, Temperature regulating</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="font-medium">Care Instructions:</span>
+                                            <p>Machine wash cold, line dry</p>
+                                        </div>
+                                        <p class="mt-2">Our premium linen duvet cover offers exceptional breathability and gets softer with each wash.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 flex justify-center">
+                        <nav class="flex items-center space-x-2">
+                            <button class="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-100">&laquo;</button>
+                            <button class="px-3 py-1 rounded bg-black text-white">1</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-100">2</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-100">3</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-100">4</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-100">&raquo;</button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12">What Our Customers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">2 days ago</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The Egyptian cotton bedsheets are absolutely divine! The quality is exceptional and they arrived quickly. Will definitely purchase again."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah J." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-semibold">Sarah J.</h4>
+                            <p class="text-sm text-gray-500">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">1 week ago</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The bamboo pillowcases have transformed my sleep. They're so soft and cooling. Excellent service too!"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-semibold">Michael T.</h4>
+                            <p class="text-sm text-gray-500">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">3 weeks ago</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The Turkish cotton towels are amazing. I've been searching for quality towels for years. Thank you Bed & Bath Haven!"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily R." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-semibold">Emily R.</h4>
+                            <p class="text-sm text-gray-500">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="About Bed & Bath Haven" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-serif font-bold mb-6">Our Story</h2>
+                    <p class="text-gray-700 mb-4">Founded in 2024, Bed & Bath Haven has been dedicated to bringing the finest home textiles from around the world to discerning customers who appreciate quality and craftsmanship.</p>
+                    <p class="text-gray-700 mb-6">We work directly with the most prestigious textile manufacturers to ensure authenticity and offer exclusive products you won't find anywhere else.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center">
+                            <div class="bg-black text-white p-2 rounded-full mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>100% Authentic</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-black text-white p-2 rounded-full mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Worldwide Shipping</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-black text-white p-2 rounded-full mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Secure Payment</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-black text-white p-2 rounded-full mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>24/7 Support</span>
+                        </div>
+                    </div>
+                    <button class="bg-black text-white py-2 px-6 rounded hover:bg-gray-800 transition">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12">Contact Us</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block mb-1">Name</label>
+                            <input type="text" id="name" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-1">Email</label>
+                            <input type="email" id="email" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <label for="subject" class="block mb-1">Subject</label>
+                            <input type="text" id="subject" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-1">Message</label>
+                            <textarea id="message" rows="4" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500"></textarea>
+                        </div>
+                        <button type="submit" class="bg-black text-white py-2 px-6 rounded hover:bg-gray-800 transition">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-gray-50 p-6 rounded-lg h-full">
+                        <h3 class="font-bold text-lg mb-4">Get in Touch</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-black text-white p-2 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Address</h4>
+                                    <p class="text-gray-600">123 Textile Avenue, Luxury District, 10001</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-black text-white p-2 rounded-full mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Phone</h4>
+                                    <p class="text-gray-600">050 019 5501</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-black text-white p-2 rounded-full mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Email</h4>
+                                    <p class="text-gray-600">info@bedbathhaven.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-black text-white p-2 rounded-full mr-4">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 9am - 6pm</p>
+                                    <p class="text-gray-600">Saturday: 10am - 4pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="font-bold text-lg mt-8 mb-4">Follow Us</h3>
+                        <div class="flex space-x-4">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">BED & BATH HAVEN</h3>
+                    <p class="text-gray-400 mb-4">The finest selection of luxury home textiles from around the world.</p>
+                    <div class="flex space-x-4">
+
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Bedding</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Bath</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home Fragrance</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Track Order</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l focus:outline-none w-full">
+                        <button class="bg-gold-500 hover:bg-gold-600 text-black px-4 py-2 rounded-r transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2025 Bed & Bath Haven. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <img src="https://logowik.com/content/uploads/images/mtn7291.logowik.com.webp" alt="MTN MoMo " class="h-6">
+                    <img src="https://telecel.com.gh/static/cash-fb8c2a3923a8951b48aba883fa5a0ef7.webp" alt="Telecel Push" class="h-6">
+                    <img src="https://www.at.com.gh/assets/img/at-logos/at-logo-sm.png" alt="AT Transfer" class="h-6">
+                    <img src="https://cdn-icons-png.flaticon.com/512/10384/10384161.png" alt="Cash" class="h-6">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-lg transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Your Cart</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-black">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be added here dynamically -->
+                <div class="text-center py-8 text-gray-500" id="empty-cart-message">
+                    <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                    <p>Your cart is empty</p>
+                     <a href="#shop" class="inline-block bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+            
+            <div id="cart-summary" class="border-t border-gray-200 pt-4 mt-4 hidden">
+                <div class="flex justify-between mb-2">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₵0.00</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span>Shipping</span>
+                    <span id="cart-shipping">Calculated at checkout</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg mt-4">
+                    <span>Total</span>
+                    <span id="cart-total">₵0.00</span>
+                </div>
+                
+                <button id="checkout-button" class="w-full bg-black text-white py-3 rounded mt-6 hover:bg-gray-800 transition">Proceed to Checkout</button>
+                <a href="#shop" id="continue-shopping-cart" class="block text-center mt-4 text-gray-600 hover:text-black transition">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-2xl max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">Checkout</h3>
+                    <button id="close-checkout" class="text-gray-500 hover:text-black">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-4">Shipping Information</h4>
+                        <form id="checkout-form" class="space-y-4">
+                            <div>
+                                <label class="block mb-1">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="fullname" placeholder="Nat Norman" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500" required>
+                                <p class="error-message" id="fullname-error">Please enter your full name</p>
+                            </div>
+                            <div>
+                                <label class="block mb-1">Phone Number <span class="text-red-500">*</span></label>
+                                <input type="tel" name="phone" placeholder="024-XXX-XXXX" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500" required>
+                                <p class="error-message" id="phone-error">Please enter a valid phone number</p>
+                            </div>
+                            <div>
+                                <label class="block mb-1">Email <span class="text-red-500">*</span></label>
+                                <input type="email" name="email" placeholder="natnorman@gmail.com" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500" required>
+                                <p class="error-message" id="email-error">Please enter a valid email address</p>
+                            </div>
+                            <div>
+                                <label class="block mb-1">Address <span class="text-red-500">*</span></label>
+                                <input type="text" name="address" placeholder="24 Dzorwulu Cresent, Dzorwulu" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500" required>
+                                <p class="error-message" id="address-error">Please enter your address</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block mb-1">City <span class="text-red-500">*</span></label>
+                                    <input type="text" name="city" placeholder="Accra" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500" required>
+                                    <p class="error-message" id="city-error">Please enter your city</p>
+                                </div>
+                                <div>
+                                    <label class="block mb-1">Digital Address</label>
+                                    <input type="text" name="gps" id="gps-input" placeholder="GA-302-XXXX" maxlength="11" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block mb-1">Country <span class="text-red-500">*</span></label>
+                                <select name="country" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-1 focus:ring-gold-500" required>
+                                    <option>Ghana</option>
+                                    <option>Togo</option>
+                                    <option>Nigeria</option>
+                                    <option>United Kingdom</option>
+                                    <option>United States</option>
+                                    <option>Australia</option>
+                                    <option>Other</option>
+                                </select>
+                                <p class="error-message" id="country-error">Please select your country</p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-4">Order Summary</h4>
+                        <div id="checkout-items" class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                            <!-- Checkout items will be added here -->
+                        </div>
+                        
+                        <div class="border-t border-gray-200 pt-4">
+                            <div class="flex justify-between mb-2">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">₵0.00</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span>Shipping</span>
+                                <span>₵10.00</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg mt-4">
+                                <span>Total</span>
+                                <span id="checkout-total">₵0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-bold mb-4">Payment Method</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center border border-gray-300 rounded p-3 hover:border-black transition">
+                                    <input type="radio" name="payment" class="form-radio text-gold-500" checked>
+                                    <div class="ml-3">
+                                        <span class="font-medium">Pay Before Delivery</span>
+                                        <p class="text-sm text-gray-600 mt-1">Cash or Mobile Money</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center border border-gray-300 rounded p-3 hover:border-black transition">
+                                    <input type="radio" name="payment" class="form-radio text-gold-500">
+                                    <div class="ml-3">
+                                        <span class="font-medium">Pay on Delivery</span>
+                                        <p class="text-sm text-gray-600 mt-1">Cash or Mobile Money</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="whatsapp-checkout-button" class="w-full bg-black text-white py-3 rounded mt-6 hover:bg-gray-800 transition">
+    Complete Order via WhatsApp
+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Order Confirmation -->
+    <div id="order-confirmation" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full text-center">
+            <div class="text-gold-500 text-5xl mb-4">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Order Confirmed!</h3>
+            <p class="text-gray-600 mb-6">Thank you for your purchase. Your order has been received and is being processed.</p>
+            <div class="bg-gray-50 p-4 rounded mb-6">
+                <p class="font-medium">Order #<span id="order-number">LS12345</span></p>
+                <p class="text-sm text-gray-500">A confirmation email has been sent to your email address.</p>
+            </div>
+            <div class="flex space-x-4 justify-center">
+                <button id="view-order" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition">View Order</button>
+                <button id="continue-shopping" class="border border-black px-6 py-2 rounded hover:bg-gray-100 transition">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       document.addEventListener('DOMContentLoaded', function() {
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+        mobileMenuOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    });
+    
+    closeMobileMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileMenuOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+    });
+    
+    mobileMenuOverlay.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileMenuOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+    });
+
+    // Show Toast Notification
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+    // Close cart when clicking "Continue Shopping"
+document.getElementById('continue-shopping-cart')?.addEventListener('click', function(e) {
+    e.preventDefault(); // Prevent default link behavior
+    cartSidebar.classList.add('translate-x-full'); // Close cart
+    document.body.style.overflow = ''; // Re-enable scrolling
+    
+    // Optional: Scroll to shop section
+    const shopSection = document.getElementById('shop');
+    if (shopSection) {
+        shopSection.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+    // Cart Functionality
+    const cartButton = document.getElementById('cart-button');
+    const mobileCartButton = document.getElementById('mobile-cart-button');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const closeCart = document.getElementById('close-cart');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const emptyCartMessage = document.getElementById('empty-cart-message');
+    const cartSummary = document.getElementById('cart-summary');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutButton = document.getElementById('checkout-button');
+    
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // WhatsApp Checkout Integration
+document.getElementById('whatsapp-checkout-button').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    // Validate form
+    const form = document.getElementById('checkout-form');
+    const formData = new FormData(form);
+    let isValid = true;
+
+    // Required fields validation
+    const requiredFields = ['fullname', 'phone', 'email', 'address', 'city', 'country'];
+    requiredFields.forEach(field => {
+        if (!formData.get(field)) {
+            isValid = false;
+            document.getElementById(`${field}-error`).style.display = 'block';
+        } else {
+            document.getElementById(`${field}-error`).style.display = 'none';
+        }
+    });
+
+    if (!isValid) {
+        showToast('Please fill all required fields');
+        return;
+    }
+
+    // Get payment method
+    const paymentMethod = document.querySelector('input[name="payment"]:checked').nextElementSibling.querySelector('span').textContent;
+    
+    // Build WhatsApp message
+    let whatsappMessage = `🛒 *NEW ORDER* 🛒\n\n`;
+    whatsappMessage += `*Customer Information:*\n`;
+    whatsappMessage += `👤 *Name:* ${formData.get('fullname')}\n`;
+    whatsappMessage += `📞 *Phone:* ${formData.get('phone')}\n`;
+    whatsappMessage += `📧 *Email:* ${formData.get('email')}\n\n`;
+    
+    whatsappMessage += `*Delivery Address:*\n`;
+    whatsappMessage += `📍 ${formData.get('address')}\n`;
+    whatsappMessage += `🏙️ ${formData.get('city')}, ${formData.get('country')}\n`;
+    if (formData.get('gps')) {
+        const gpsCode = formData.get('gps').trim();
+        whatsappMessage += `🗺️ *GPS:* https://ghanapostgps.com/map/#${gpsCode}\n`;
+    }
+    whatsappMessage += `\n`;
+
+    whatsappMessage += `*Order Summary:*\n`;
+    whatsappMessage += '────────────────────\n';
+    
+    // Add cart items
+    cart.forEach(item => {
+        whatsappMessage += `➤ ${item.quantity}x ${item.name} - ₵${item.price.toFixed(2)}\n`;
+    });
+    
+    // Calculate totals
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    const shipping = 10; // ₵10 shipping
+    const total = subtotal + shipping;
+    
+    whatsappMessage += '────────────────────\n';
+    whatsappMessage += `📦 *Shipping:* ₵${shipping.toFixed(2)}\n`;
+    whatsappMessage += `💰 *Total:* ₵${total.toFixed(2)}\n\n`;
+    whatsappMessage += `💳 *Payment Method:* ${paymentMethod}\n\n`;
+    whatsappMessage += `Please confirm this order. Thank you!`;
+
+    // Your WhatsApp number (replace with your actual number)
+    const whatsappNumber = '233500195501'; // Ghana number example
+    
+    // Encode message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    
+    // Open WhatsApp with pre-filled message
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+    
+    // Optional: Clear cart after submission
+    // cart = [];
+    // localStorage.removeItem('cart');
+    // updateCart();
+    
+    // Close checkout modal
+    checkoutModal.classList.add('hidden');
+    document.body.style.overflow = '';
+});
+    
+    // Add to Cart
+    function setupAddToCartButtons() {
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-id');
+                const productName = this.getAttribute('data-name');
+                const productPrice = parseFloat(this.getAttribute('data-price'));
+                const productImage = this.getAttribute('data-image');
+                
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: productId,
+                        name: productName,
+                        price: productPrice,
+                        image: productImage,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                cartSidebar.classList.remove('translate-x-full');
+                
+                // Show toast notification
+                showToast(`${productName} added to cart`);
+                
+                // Bounce cart count
+                const cartCount = document.getElementById('cart-count');
+                const mobileCartCount = document.getElementById('mobile-cart-count');
+                
+                cartCount.classList.add('bounce');
+                mobileCartCount.classList.add('bounce');
+                
+                setTimeout(() => {
+                    cartCount.classList.remove('bounce');
+                    mobileCartCount.classList.remove('bounce');
+                }, 500);
+            });
+        });
+    }
+    
+    // Update Cart
+    function updateCart() {
+        // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+    
+    // Update cart count
+    const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+    document.getElementById('cart-count').textContent = cartCount;
+    document.getElementById('mobile-cart-count').textContent = cartCount;
+    
+    // Update cart items
+    cartItemsContainer.innerHTML = '';
+    
+    if (cart.length === 0) {
+        emptyCartMessage.classList.remove('hidden');
+        cartSummary.classList.add('hidden');
+    } else {
+        emptyCartMessage.classList.add('hidden');
+        cartSummary.classList.remove('hidden');
+        
+        let subtotal = 0;
+        
+        cart.forEach(item => {
+            subtotal += item.price * item.quantity;
+            
+            const cartItem = document.createElement('div');
+            cartItem.className = 'cart-item flex items-center border-b border-gray-200 pb-4';
+            cartItem.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                <div class="ml-4 flex-grow">
+                    <h4 class="font-medium">${item.name}</h4>
+                    <div class="flex justify-between items-center mt-1">
+                        <span>₵${item.price.toFixed(2)}</span>
+                        <div class="flex items-center">
+                            <button class="decrease-quantity px-2 text-gray-500 hover:text-black" data-id="${item.id}">
+                                <i class="fas fa-minus text-xs"></i>
+                            </button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button class="increase-quantity px-2 text-gray-500 hover:text-black" data-id="${item.id}">
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="remove-item ml-4 text-gray-500 hover:text-red-500" data-id="${item.id}">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            cartItemsContainer.appendChild(cartItem);
+        });
+        
+        // Update summary
+        cartSubtotal.textContent = `₵${subtotal.toFixed(2)}`;
+        cartTotal.textContent = `₵${(subtotal + 10).toFixed(2)}`; // Adding ₵10 shipping
+    }
+        
+
+
+        // Add event listeners to new buttons
+        document.querySelectorAll('.remove-item').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation(); // Add this line
+        const productId = this.getAttribute('data-id');
+        const productName = cart.find(item => item.id === productId)?.name;
+        cart = cart.filter(item => item.id !== productId);
+        updateCart();
+        showToast(`${productName} removed from cart`);
+    });
+});
+        
+        document.querySelectorAll('.decrease-quantity').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation(); // Add this line to stop event bubbling
+        const productId = this.getAttribute('data-id');
+        const item = cart.find(item => item.id === productId);
+        
+        if (item.quantity > 1) {
+            item.quantity -= 1;
+        } else {
+            cart = cart.filter(item => item.id !== productId);
+        }
+        
+        updateCart();
+    });
+});
+
+document.querySelectorAll('.increase-quantity').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation(); // Add this line to stop event bubbling
+        const productId = this.getAttribute('data-id');
+        const item = cart.find(item => item.id === productId);
+        item.quantity += 1;
+        updateCart();
+    });
+});
+
+    }
+    
+    // Cart Sidebar Toggle
+    cartButton.addEventListener('click', () => {
+        cartSidebar.classList.toggle('translate-x-full');
+        document.body.style.overflow = cartSidebar.classList.contains('translate-x-full') ? '' : 'hidden';
+    });
+    
+    mobileCartButton.addEventListener('click', () => {
+        cartSidebar.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+    });
+    
+    closeCart.addEventListener('click', () => {
+        cartSidebar.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+    });
+    
+    // Close cart when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!cartSidebar.contains(e.target) && 
+            !e.target.closest('#cart-button') && 
+            !e.target.closest('#mobile-cart-button')) {
+            cartSidebar.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Checkout Modal
+    const checkoutModal = document.getElementById('checkout-modal');
+    const closeCheckout = document.getElementById('close-checkout');
+    const checkoutItems = document.getElementById('checkout-items');
+    const checkoutSubtotal = document.getElementById('checkout-subtotal');
+    const checkoutTotal = document.getElementById('checkout-total');
+    const placeOrder = document.getElementById('place-order');
+    const orderConfirmation = document.getElementById('order-confirmation');
+    const viewOrder = document.getElementById('view-order');
+    const continueShopping = document.getElementById('continue-shopping');
+    const checkoutForm = document.getElementById('checkout-form');
+    
+    checkoutButton.addEventListener('click', () => {
+        if (cart.length === 0) {
+            showToast('Your cart is empty');
+            return;
+        }
+        
+        // Update checkout items
+        checkoutItems.innerHTML = '';
+        let subtotal = 0;
+        
+        cart.forEach(item => {
+            subtotal += item.price * item.quantity;
+            
+            const checkoutItem = document.createElement('div');
+            checkoutItem.className = 'flex items-center justify-between';
+            checkoutItem.innerHTML = `
+                <div class="flex items-center">
+                    <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded">
+                    <div class="ml-3">
+                        <h4 class="font-medium text-sm">${item.name}</h4>
+                        <p class="text-gray-500 text-sm">${item.quantity} x ₵${item.price.toFixed(2)}</p>
+                    </div>
+                </div>
+                <span class="font-medium">₵${(item.price * item.quantity).toFixed(2)}</span>
+            `;
+            
+            checkoutItems.appendChild(checkoutItem);
+        });
+        
+        checkoutSubtotal.textContent = `₵${subtotal.toFixed(2)}`;
+        checkoutTotal.textContent = `₵${(subtotal + 10).toFixed(2)}`; // Adding ₵10 shipping
+        
+        // Show modal
+        cartSidebar.classList.add('translate-x-full');
+        checkoutModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    });
+    
+    closeCheckout.addEventListener('click', () => {
+        checkoutModal.classList.add('hidden');
+        document.body.style.overflow = '';
+    });
+    
+    // Form validation
+    checkoutForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        
+        // Validate full name
+        const fullname = this.elements['fullname'];
+        if (!fullname.value.trim()) {
+            document.getElementById('fullname-error').style.display = 'block';
+            fullname.classList.add('input-error');
+            isValid = false;
+        } else {
+            document.getElementById('fullname-error').style.display = 'none';
+            fullname.classList.remove('input-error');
+        }
+        
+        // Validate phone
+        const phone = this.elements['phone'];
+        if (!phone.value.trim() || !/^\d+$/.test(phone.value)) {
+            document.getElementById('phone-error').style.display = 'block';
+            phone.classList.add('input-error');
+            isValid = false;
+        } else {
+            document.getElementById('phone-error').style.display = 'none';
+            phone.classList.remove('input-error');
+        }
+        
+        // Validate email
+        const email = this.elements['email'];
+        if (!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)) {
+            document.getElementById('email-error').style.display = 'block';
+            email.classList.add('input-error');
+            isValid = false;
+        } else {
+            document.getElementById('email-error').style.display = 'none';
+            email.classList.remove('input-error');
+        }
+        
+        // Validate address
+        const address = this.elements['address'];
+        if (!address.value.trim()) {
+            document.getElementById('address-error').style.display = 'block';
+            address.classList.add('input-error');
+            isValid = false;
+        } else {
+            document.getElementById('address-error').style.display = 'none';
+            address.classList.remove('input-error');
+        }
+        
+        // Validate city
+        const city = this.elements['city'];
+        if (!city.value.trim()) {
+            document.getElementById('city-error').style.display = 'block';
+            city.classList.add('input-error');
+            isValid = false;
+        } else {
+            document.getElementById('city-error').style.display = 'none';
+            city.classList.remove('input-error');
+        }
+        
+        // Validate country
+        const country = this.elements['country'];
+        if (!country.value.trim()) {
+            document.getElementById('country-error').style.display = 'block';
+            country.classList.add('input-error');
+            isValid = false;
+        } else {
+            document.getElementById('country-error').style.display = 'none';
+            country.classList.remove('input-error');
+        }
+        
+        if (isValid) {
+            // Generate random order number
+            const orderNumber = 'LS' + Math.floor(Math.random() * 100000);
+            document.getElementById('order-number').textContent = orderNumber;
+            
+            // Show confirmation
+            checkoutModal.classList.add('hidden');
+            orderConfirmation.classList.remove('hidden');
+            
+            // Clear cart
+            cart = [];
+            localStorage.removeItem('cart');
+            updateCart();
+        }
+    });
+    
+    // Order Confirmation Actions
+    viewOrder.addEventListener('click', () => {
+        orderConfirmation.classList.add('hidden');
+        document.body.style.overflow = '';
+        showToast('Order details would be shown here in a real application.');
+    });
+    
+    continueShopping.addEventListener('click', () => {
+        orderConfirmation.classList.add('hidden');
+        document.body.style.overflow = '';
+    });
+    
+    // Close modals when clicking outside
+    window.addEventListener('click', (e) => {
+        if (e.target === checkoutModal) {
+            checkoutModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        if (e.target === orderConfirmation) {
+            orderConfirmation.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Product details toggle
+    function setupShowMoreButtons() {
+        document.querySelectorAll('.show-more-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const details = this.nextElementSibling;
+                details.classList.toggle('show');
+                this.classList.toggle('active');
+                
+                // Change text based on state
+                const span = this.querySelector('span');
+                span.textContent = details.classList.contains('show') ? 'Hide Details' : 'Show Details';
+            });
+        });
+    }
+
+    // Filter toggle functionality
+    document.querySelectorAll('.filter-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const content = toggle.nextElementSibling;
+            const icon = toggle.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        });
+    });
+
+    // Price range filter
+    const priceMin = document.getElementById('price-min');
+    const priceMax = document.getElementById('price-max');
+    const priceMinDisplay = document.getElementById('price-min-display');
+    const priceMaxDisplay = document.getElementById('price-max-display');
+
+    priceMin.addEventListener('input', () => {
+        priceMinDisplay.textContent = priceMin.value;
+    });
+
+    priceMax.addEventListener('input', () => {
+        priceMaxDisplay.textContent = priceMax.value;
+    });
+
+    // Filter and sort functionality
+    const applyFilters = document.getElementById('apply-filters');
+    const resetFilters = document.getElementById('reset-filters');
+    const sortSelect = document.getElementById('sort-products');
+
+    // Sample product data
+    const products = [
+        { 
+            id: 1, 
+            name: "Egyptian Cotton Bedsheet Set", 
+            price: 120, 
+            category: "bedding", 
+            size: "queen", 
+            brand: "Egyptian Cotton", 
+            scent: "White", 
+            isNew: true, 
+            isBestSeller: false,
+            description: "Experience ultimate luxury with our premium Egyptian cotton bedsheet set. Breathable, soft, and perfect for all seasons.",
+            productType: "Bedsheet Set",
+            forGender: "Queen",
+            application: "Bed",
+            topNotes: "1000 Thread Count",
+            sustainability: "100% Egyptian Cotton, Machine washable",
+            image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+        },
+        { 
+            id: 2, 
+            name: "Bamboo Pillowcase Set", 
+            price: 95, 
+            category: "bedding", 
+            size: "standard", 
+            brand: "Bamboo", 
+            scent: "Beige", 
+            isNew: false, 
+            isBestSeller: true,
+            description: "Our bamboo pillowcases are naturally hypoallergenic and temperature regulating for a comfortable night's sleep.",
+            productType: "Pillowcase Set",
+            forGender: "Standard (20x26 inches)",
+            application: "Pillows",
+            topNotes: "Hypoallergenic, Moisture-wicking",
+            sustainability: "100% Bamboo Viscose, Machine wash gentle",
+            image: "https://images.unsplash.com/photo-1556909114-4d0d853e5e25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+        },
+        { 
+            id: 3, 
+            name: "Lavender Reed Diffuser", 
+            price: 220, 
+            category: "fragrance", 
+            size: "200ml", 
+            brand: "Home Fragrance", 
+            scent: "Lavender", 
+            isNew: false, 
+            isBestSeller: false,
+            description: "Create a calming atmosphere with our lavender reed diffuser. Perfect for bedrooms and living spaces.",
+            productType: "Reed Diffuser",
+            forGender: "Unisex",
+            application: "Home",
+            topNotes: "Calming Scent",
+            sustainability: "Flame-free, Continuous fragrance",
+            image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80"
+        },
+        { 
+            id: 4, 
+            name: "Turkish Cotton Towel Set", 
+            price: 88, 
+            category: "bath", 
+            size: "6-piece", 
+            brand: "Turkish Cotton", 
+            scent: "Gray", 
+            isNew: false, 
+            isBestSeller: true,
+            description: "Luxuriously soft and highly absorbent Turkish cotton towels that get softer with every wash.",
+            productType: "Towel Set",
+            forGender: "All",
+            application: "Bathroom",
+            topNotes: "Highly Absorbent",
+            sustainability: "100% Turkish Cotton, Machine wash warm",
+            image: "https://images.unsplash.com/photo-1588852483082-80b8e27e3a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
+        },
+        { 
+            id: 5, 
+            name: "Down Alternative Duvet Set", 
+            price: 105, 
+            category: "bedding", 
+            size: "king", 
+            brand: "Hypoallergenic", 
+            scent: "White", 
+            isNew: true, 
+            isBestSeller: false,
+            description: "Experience cloud-like comfort with our down alternative duvet. Perfect for allergy sufferers.",
+            productType: "Duvet Set",
+            forGender: "King",
+            application: "Bed",
+            topNotes: "Hypoallergenic, All-Season",
+            sustainability: "Hypoallergenic Microfiber, Machine washable",
+            image: "https://images.unsplash.com/photo-1616627561834-f6cdd93eae3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+        },
+        { 
+            id: 6, 
+            name: "Linen Duvet Cover Set", 
+            price: 75, 
+            category: "bedding", 
+            size: "double", 
+            brand: "Linen", 
+            scent: "Natural", 
+            isNew: false, 
+            isBestSeller: false,
+            description: "Our premium linen duvet cover offers exceptional breathability and gets softer with each wash.",
+            productType: "Duvet Cover Set",
+            forGender: "Double",
+            application: "Bed",
+            topNotes: "Breathable, Temperature regulating",
+            sustainability: "100% Linen, Machine wash cold",
+            image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+        }
+    ];
+
+    // Filter and sort products
+    function filterAndSortProducts() {
+        // Get selected categories
+        const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked')).map(el => el.value);
+        
+        // Get price range
+        const minPrice = parseInt(priceMin.value);
+        const maxPrice = parseInt(priceMax.value);
+        
+        // Get selected size
+        const sizeBtn = document.querySelector('.size-filter.bg-gold-500');
+        const selectedSize = sizeBtn ? sizeBtn.dataset.size : null;
+        
+        // Get selected brand
+        const selectedBrand = document.querySelector('.brand-filter').value;
+        
+        // Get selected scent
+        const selectedScent = document.querySelector('.scent-filter').value;
+        
+        // Get sort option
+        const sortOption = sortSelect.value;
+        
+        // Filter products
+        let filteredProducts = products.filter(product => {
+            const categoryMatch = selectedCategories.includes(product.category);
+            const priceMatch = product.price >= minPrice && product.price <= maxPrice;
+            const brandMatch = selectedBrand === 'all' || product.brand === selectedBrand;
+            const scentMatch = selectedScent === 'all' || product.scent === selectedScent;
+            const sizeMatch = !selectedSize || product.size === selectedSize;
+            
+            return categoryMatch && priceMatch && brandMatch && scentMatch && sizeMatch;
+        });
+        
+        // Sort products
+        switch(sortOption) {
+            case 'price-low':
+                filteredProducts.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-high':
+                filteredProducts.sort((a, b) => b.price - a.price);
+                break;
+            case 'newest':
+                filteredProducts.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+                break;
+            case 'best-selling':
+                filteredProducts.sort((a, b) => (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
+                break;
+            default:
+                // Default sorting (featured)
+                break;
+        }
+        
+        // Update product display
+        updateProductDisplay(filteredProducts);
+    }
+
+    function updateProductDisplay(filteredProducts) {
+        const productGrid = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.gap-6');
+        productGrid.innerHTML = '';
+        
+        if (filteredProducts.length === 0) {
+            productGrid.innerHTML = '<div class="col-span-3 text-center py-12"><p>No products match your filters.</p></div>';
+            return;
+        }
+        
+        filteredProducts.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card bg-white rounded-lg overflow-hidden shadow-sm transition duration-300';
+            productCard.innerHTML = `
+                <div class="relative">
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image w-full h-64 object-cover">
+                    </div>
+                    ${product.isNew ? '<div class="absolute top-0 left-0 bg-black text-white text-xs px-2 py-1">NEW</div>' : ''}
+                    ${product.isBestSeller ? '<div class="absolute top-0 left-0 bg-black text-white text-xs px-2 py-1">BESTSELLER</div>' : ''}
+                    ${product.price < 100 ? '<div class="sale-badge">SALE</div>' : ''}
+                </div>
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold">${product.name}</h3>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <span class="text-xs ml-1">4.8</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">${product.topNotes}</p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-gold-600">₵${product.price.toFixed(2)}</span>
+                            ${product.price < 100 ? `<span class="text-sm text-gray-400 line-through ml-2">₵${(product.price * 1.2).toFixed(2)}</span>` : ''}
+                            <div class="text-xs text-gray-500 mt-1">${product.size}</div>
+                        </div>
+                        <button class="add-to-cart bg-black text-white p-2 rounded-full hover:bg-gray-800 transition" 
+                                data-id="${product.id}" 
+                                data-name="${product.name}" 
+                                data-price="${product.price}" 
+                                data-image="${product.image}">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Product Details Section -->
+                    <div class="mt-4">
+                        <button class="show-more-btn text-sm text-gray-600 hover:text-black flex items-center">
+                            <span>Show Details</span>
+                            <i class="fas fa-chevron-down text-xs ml-2"></i>
+                        </button>
+                        
+                        <div class="product-details text-sm text-gray-600 mt-2">
+                            <div class="grid grid-cols-1 gap-3">
+                                <div>
+                                    <span class="font-medium">Product Type:</span>
+                                    <p>${product.productType}</p>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Size:</span>
+                                    <p>${product.forGender}</p>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Material:</span>
+                                    <p>${product.brand}</p>
+                                </div>
+                                <div>
+                                    <span class="font-medium">Features:</span>
+                                    <p>${product.topNotes}</p>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <span class="font-medium">Care Instructions:</span>
+                                <p>${product.sustainability}</p>
+                            </div>
+                            <p class="mt-2">${product.description}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            productGrid.appendChild(productCard);
+        });
+        
+        // Update showing count
+        document.querySelector('.flex.justify-between.items-center.mb-8 div span').textContent = 
+            `Showing 1-${filteredProducts.length} of ${filteredProducts.length} products`;
+        
+    }
+
+    // Size filter buttons
+    document.querySelectorAll('.size-filter').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Toggle selection
+            if (this.classList.contains('bg-gold-500')) {
+                this.classList.remove('bg-gold-500', 'text-black');
+                this.classList.add('bg-gray-100', 'hover:bg-gold-500');
+            } else {
+                // Deselect all others
+                document.querySelectorAll('.size-filter').forEach(btn => {
+                    btn.classList.remove('bg-gold-500', 'text-black');
+                    btn.classList.add('bg-gray-100', 'hover:bg-gold-500');
+                });
+                // Select this one
+                this.classList.add('bg-gold-500', 'text-black');
+                this.classList.remove('bg-gray-100', 'hover:bg-gold-500');
+            }
+        });
+    });
+
+    // Apply filters button
+    applyFilters.addEventListener('click', filterAndSortProducts);
+
+    // Reset filters button
+    resetFilters.addEventListener('click', () => {
+        // Reset category checkboxes
+        document.querySelectorAll('.category-filter').forEach(checkbox => {
+            checkbox.checked = true;
+        });
+        
+        // Reset price range
+        priceMin.value = 20;
+        priceMax.value = 500;
+        priceMinDisplay.textContent = '20';
+        priceMaxDisplay.textContent = '500';
+        
+        // Reset size filter
+        document.querySelectorAll('.size-filter').forEach(btn => {
+            btn.classList.remove('bg-gold-500', 'text-black');
+            btn.classList.add('bg-gray-100', 'hover:bg-gold-500');
+        });
+        
+        // Reset brand and scent filters
+        document.querySelector('.brand-filter').value = 'all';
+        document.querySelector('.scent-filter').value = 'all';
+        
+        // Reset sort
+        sortSelect.value = 'featured';
+        
+        // Apply changes
+        filterAndSortProducts();
+    });
+
+    // Sort change handler
+    sortSelect.addEventListener('change', filterAndSortProducts);
+
+    // Initialize the page
+    function initPage() {
+        updateCart();
+        filterAndSortProducts();
+        setupAddToCartButtons();
+        setupShowMoreButtons();
+    }
+
+    initPage();
+});
+
+
+
+
+// WhatsApp Checkout Functionality
+document.getElementById('whatsapp-checkout-button').addEventListener('click', function() {
+    // Validate form first
+    const form = document.getElementById('checkout-form');
+    const formData = new FormData(form);
+    let isValid = true;
+
+    // Simple validation - you can keep your existing validation logic
+    const requiredFields = ['fullname', 'phone', 'email', 'address', 'city', 'country'];
+    requiredFields.forEach(field => {
+        if (!formData.get(field)) {
+            isValid = false;
+            document.getElementById(`${field}-error`).style.display = 'block';
+        } else {
+            document.getElementById(`${field}-error`).style.display = 'none';
+        }
+    });
+
+    if (!isValid) {
+        showToast('Please fill all required fields');
+        return;
+    }
+
+    // Build WhatsApp message
+    let whatsappMessage = `🛒 *New Order Request* 🛒\n\n`;
+    whatsappMessage += `*Customer Details:*\n`;
+    whatsappMessage += `👤 Name: ${formData.get('fullname')}\n`;
+    whatsappMessage += `📞 Phone: ${formData.get('phone')}\n`;
+    whatsappMessage += `📧 Email: ${formData.get('email')}\n\n`;
+    
+    whatsappMessage += `*Delivery Address:*\n`;
+    whatsappMessage += `📍 ${formData.get('address')}\n`;
+    whatsappMessage += `🏙️ ${formData.get('city')}, ${formData.get('country')}\n`;
+    if (formData.get('gps')) {
+        whatsappMessage += `🗺️ GPS: ${formData.get('gps')}\n`;
+    }
+    whatsappMessage += `\n`;
+
+    whatsappMessage += `*Order Summary:*\n`;
+    whatsappMessage += '----------------------\n';
+    
+    // Add cart items
+    cart.forEach(item => {
+        whatsappMessage += `${item.quantity}x ${item.name} - ₵${item.price.toFixed(2)}\n`;
+    });
+    
+    // Calculate total
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    const total = subtotal + 10; // $10 shipping
+    
+    whatsappMessage += '----------------------\n';
+    whatsappMessage += `💰 *Total: ₵${total.toFixed(2)}* (includes ₵10 shipping)\n\n`;
+    whatsappMessage += `💳 *Payment Method:* Cash on Delivery\n\n`;
+    whatsappMessage += `Please confirm this order and provide estimated delivery time. Thank you!`;
+
+    // Replace with your WhatsApp number (remove any spaces or special characters)
+    const whatsappNumber = '233500195501'; // Example Ghana number
+    
+    // Encode message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    
+    // Open WhatsApp with the pre-filled message
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+    
+    // Close the checkout modal
+    checkoutModal.classList.add('hidden');
+    document.body.style.overflow = '';
+});
+
+
+
+
+
+
+
+// Mobile filter toggle functionality
+const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
+const filterSection = document.querySelector('.w-full.md\\:w-1\\/4');
+
+if (mobileFilterToggle && filterSection) {
+    mobileFilterToggle.addEventListener('click', () => {
+        filterSection.classList.toggle('hidden');
+    });
+    
+    // Hide filters by default on mobile
+    if (window.innerWidth <= 768) {
+        filterSection.classList.add('hidden');
+    }
+    
+    // Update on window resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth <= 768) {
+            filterSection.classList.add('hidden');
+        } else {
+            filterSection.classList.remove('hidden');
+        }
+    });
+}
+
+
+// GPS Input Formatting
+const gpsInput = document.getElementById('gps-input');
+
+if (gpsInput) {
+    gpsInput.addEventListener('input', function(e) {
+        let value = this.value.replace(/-/g, ''); // Remove existing hyphens
+        let newValue = '';
+        
+        // First 2 characters (letters only)
+        if (value.length > 0) {
+            newValue = value.substr(0, 2).replace(/[^a-zA-Z]/g, '').toUpperCase();
+        }
+        
+        // Add hyphen after 2 characters
+        if (value.length > 2) {
+            newValue += '-' + value.substr(2, 3).replace(/[^0-9]/g, '');
+        }
+        
+        // Add hyphen after 5 characters
+        if (value.length > 5) {
+            newValue += '-' + value.substr(5, 4).replace(/[^0-9]/g, '');
+        }
+        
+        // Update the input value
+        this.value = newValue;
+    });
+
+    // Prevent invalid pasting
+    gpsInput.addEventListener('paste', function(e) {
+        e.preventDefault();
+        const pasteData = e.clipboardData.getData('text/plain');
+        const cleanData = pasteData.replace(/[^a-zA-Z0-9]/g, '');
+        
+        if (cleanData.length >= 2) {
+            const letters = cleanData.substr(0, 2).replace(/[^a-zA-Z]/g, '').toUpperCase();
+            const numbers = cleanData.substr(2).replace(/[^0-9]/g, '');
+            
+            let formatted = letters;
+            if (numbers.length > 0) formatted += '-' + numbers.substr(0, 3);
+            if (numbers.length > 3) formatted += '-' + numbers.substr(3, 4);
+            
+            this.value = formatted;
+        }
+    });
+}
+
+
+    </script>
+</body>
+</html>
